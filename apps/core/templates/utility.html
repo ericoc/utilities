@@ -43,7 +43,7 @@
             xhr.open("GET", `/api/${utilityTitle.replace(" ", "_").toLowerCase()}/all/?format=json`)
             xhr.onreadystatechange = async () => {
                 if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                    const utilityUsageData = JSON.parse(xhr.responseText)["results"]
+                    const utilityUsageData = JSON.parse(xhr.responseText)
                     const utilityKeys = Object.keys(utilityUsageData[0])
                     const utilityTimeName = utilityKeys[0]
                     const utilityTimeDesc = (utilityTimeName.charAt(0).toUpperCase() + utilityTimeName.slice(1))
