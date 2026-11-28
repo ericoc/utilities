@@ -107,6 +107,21 @@
                             style: { color: chartColors.textColor },
                             text: utilityTitle
                         },
+                        tooltip: {
+                            {% if label == 'water' %}
+                                xDateFormat: '%[AebY]',
+                            {% endif %}
+                            dateTimeLabelFormats: {
+                                millisecond: '%[AebYHMSL]',
+                                second: '%[AebYHMS]',
+                                minute: '%[AebYHM]',
+                                hour: '%[AebYHM]',
+                                day: '%[AebY]',
+                                week: '%v %[AebY]',
+                                month: '%[BY]',
+                                year: '%Y'
+                            }
+                        },
                         xAxis: {
                             title: { text: utilityTimeDesc },
                             type: 'datetime'
