@@ -10,3 +10,8 @@ class APINaturalGasUsageViewSet(APIUtilityViewSet):
     model = NaturalGasUsage
     queryset = model.objects.all()
     serializer_class = NaturalGasUsageSerializer
+
+
+class APINaturalGasUsageViewSetAll(APINaturalGasUsageViewSet):
+    """Django-Rest-Framework (DRF) natural gas usage API view-set of all months."""
+    pagination_class = None
