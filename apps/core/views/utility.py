@@ -9,7 +9,7 @@ class UtilityView(BaseView):
     utility = ""
 
     def setup(self, request, *args, **kwargs):
-        self.label = apps.get_app_config(request.path.replace("/", "")).label
+        self.label = apps.get_app_config(request.path.strip("/").split("/")[0]).label
         self.utility = self.utilities.get(self.label, {})
         self.color = self.utility.get("color", self.color)
         self.title = self.utility.get("title", self.title)

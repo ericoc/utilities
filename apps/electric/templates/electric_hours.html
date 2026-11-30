@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block main %}
+            <div id="chart"></div>
+            {{ hours|json_script:"electric-hours" }}
+{% endblock main %}
+{% block scripts %}
+        <script>
+            const chartColors = {
+                barColor: '{{ color }}',
+                peakColor: '#fe6a35',
+                textColor: '#f8f9fa',
+                backgroundColor: '#212529'
+            }
+            const electricHours = JSON.parse(document.getElementById('electric-hours').textContent)
+
+            // Label hours (12 AM to 11 PM).
+            const hourLabels = electricHours.map(
+                (row) => DateTime.fromObject({ hour: row.hour }).toFormat('h a')
+            )
+
+            // Highlight hour with the highest average usage.
+            const averages = electricHours.map((row) => row.average)
+            const peakAverage = Math.max(...averages)
+            const peakHour = averages.indexOf(peakAverage)
+            const points = electricHours.map((row) => ({
+                y: row.average,
+                count: row.count,
+                color: (row.hour === peakHour) ? chartColors.peakColor : chartColors.barColor
+            }))
+
+            const measurementCount = {{ span.count|default:0 }}
+            new Highcharts.Chart({
+                caption: {
+                    style: { color: chartColors.textColor },
+                    text: `Peak: ${hourLabels[peakHour]} hour (averaging ${Highcharts.numberFormat(peakAverage, 4, '.', ',')} {{ utility.short }})`
+                },
+                chart: {
+                    backgroundColor: chartColors.backgroundColor,
+                    renderTo: 'chart',
+                    type: 'column'
+                },
+                credits: false,
+                exporting: { buttons: { contextButton: { menuItems: ["printChart", "downloadPNG", "downloadJPEG", "downloadPDF", "downloadSVG"] } } },
+                legend: { enabled: false },
+                series: [{
+                    borderWidth: 0,
+                    data: points,
+                    name: 'Average {{ utility.long }} ({{ utility.short }})'
+                }],
+                subtitle: {
+                    style: { color: chartColors.textColor },
+                    text: `${Highcharts.numberFormat(measurementCount, 0, '.', ',')} hour${measurementCount === 1 ? '' : 's'} over {{ span.first|timesince:span.last }}`
+                },
+                title: {
+                    style: { color: chartColors.textColor },
+                    text: '{{ title }}: Hours'
+                },
+                tooltip: {
+                    pointFormatter: function () {
+                        return `Average: <b>${Highcharts.numberFormat(this.y, 4, '.', ',')} {{ utility.short }}</b><br>` +
+                            `Hours measured: ${Highcharts.numberFormat(this.count, 0, '.', ',')}`
+                    }
+                },
+                xAxis: {
+                    categories: hourLabels,
+                    title: { text: 'Hour of the day' }
+                },
+                yAxis: {
+                    min: 0,
+                    title: { text: 'Average {{ utility.long }} ({{ utility.short }})' }
+                }
+            })
+        </script>
+        {{ block.super }}
+{% endblock scripts %}

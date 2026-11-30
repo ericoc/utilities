@@ -1,6 +1,17 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block main %}
             <div id="chart"></div>
+    {% if label == 'electric' %}
+        <div class="d-none text-end small mt-2" id="chart-links">
+                <a aria-label="Average usage by hour" class="icon-link icon-link-hover link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="{% url 'electric_hours' %}" title="Average usage by hour" data-bs-toggle="tooltip" data-bs-title="Average usage by hour" data-bs-placement="top">
+                    <svg class="bi color-utility" aria-hidden="true">
+                        <use xlink:href="{% static 'bootstrap-icons-1.13.1/bootstrap-icons.svg' %}#stopwatch"></use>
+                    </svg>
+                    Average usage by hour
+                </a>
+        </div>
+    {% endif %}
             <hr class="border-utility">
             <table class="display small table table-borderless table-dark table-hover table-sm table-striped" id="utility-table">
                 <thead class="h6">
@@ -131,6 +142,7 @@
                             type: 'num'
                         },
                     })
+                    document.getElementById('chart-links')?.classList.remove('d-none')
 
                     const pageTotalNode = document.getElementById('page-total')
                     const allTotalNode = document.getElementById('all-total')
