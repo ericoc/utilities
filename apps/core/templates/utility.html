@@ -4,7 +4,7 @@
             <div id="chart"></div>
     {% if label == 'electric' %}
         <div class="d-none text-end small mt-2" id="chart-links">
-                <a aria-label="Usage by hour" class="icon-link icon-link-hover link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="{% url 'electric_hours' %}" title="Usage by hour" data-bs-toggle="tooltip" data-bs-title="Usage by hour" data-bs-placement="top">
+                <a aria-label="Usage by hour" class="icon-link icon-link-hover link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="{% url 'electric_hours' %}#chart" title="Usage by hour" data-bs-toggle="tooltip" data-bs-title="Usage by hour" data-bs-placement="top">
                     <svg class="bi color-utility" aria-hidden="true">
                         <use xlink:href="{% static 'bootstrap-icons-1.13.1/bootstrap-icons.svg' %}#stopwatch"></use>
                     </svg>

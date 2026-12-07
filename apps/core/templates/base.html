@@ -14,7 +14,7 @@
         <meta property="og:title" content="{{ title }}">
         <link rel="shortcut-icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
         <link rel="apple-touch-icon" href="{% static 'logo.png' %}" type="image/png">
-        <title>{{ WEBSITE_TITLE }}: {{ title }}</title>
+        <title>{% block title %}{{ WEBSITE_TITLE }}: {{ title }}{% endblock title %}</title>
         <script src="{% static 'jquery-4.0.0.min.js' %}"></script>
         <script src="{% static 'luxon.min.js' %}"></script>
         <link href="{% static 'bootstrap-5.3.8-dist/css/bootstrap.min.css' %}" rel="stylesheet">

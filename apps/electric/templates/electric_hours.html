@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 {% load static %}
+{% block title %}{{ WEBSITE_TITLE }}: {{ title }} - Hours{% endblock title %}
 {% block main %}
             <div id="chart"></div>
         <div class="d-none text-end small mt-2" id="chart-links">
-                <a aria-label="Usage over time" class="icon-link icon-link-hover link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="{% url 'electric' %}" title="Usage over time" data-bs-toggle="tooltip" data-bs-title="Usage over time" data-bs-placement="top">
+                <a aria-label="Usage over time" class="icon-link icon-link-hover link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="{% url 'electric' %}#chart" title="Usage over time" data-bs-toggle="tooltip" data-bs-title="Usage over time" data-bs-placement="top">
                     <svg class="bi color-utility" aria-hidden="true">
                         <use xlink:href="{% static 'bootstrap-icons-1.13.1/bootstrap-icons.svg' %}#graph-up"></use>
                     </svg>
@@ -62,7 +63,7 @@
                 },
                 title: {
                     style: { color: chartColors.textColor },
-                    text: '{{ title }}: Hours'
+                    text: '{{ title }} - Hours'
                 },
                 tooltip: {
                     pointFormatter: function () {
