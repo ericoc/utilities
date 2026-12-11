@@ -15,7 +15,7 @@ class UtilitiesLoginView(LoginView, BaseView, FormView):
 
     def get_success_url(self):
         # Add message upon successful log in.
-        messages.success(self.request, "You have been logged in.")
+        messages.success(self.request, message="You have been logged in.")
 
         # Redirect staff to page to add data.
         user = self.request.user
@@ -31,5 +31,5 @@ class UtilitiesLogoutView(LogoutView):
 
     def get_success_url(self):
         # Add message upon successful log out.
-        messages.success(self.request, "You have been logged out.")
+        messages.success(self.request, message="You have been logged out.")
         return super().get_success_url()
