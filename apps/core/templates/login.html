@@ -27,6 +27,9 @@
                         <button aria-label="Log in" class="btn btn-outline-primary rounded m-1" title="Log in" type="submit">Log in</button>
                         <button aria-label="Reset" class="btn btn-outline-secondary rounded m-1" title="Reset" type="reset">Reset</button>
                     </p>
+        {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
                     {% csrf_token %}
                 </form>
             </div>

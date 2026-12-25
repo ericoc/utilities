@@ -20,6 +20,11 @@ class UtilitiesLoginView(LoginView, BaseView, FormView):
         # Add message upon successful log in.
         messages.success(self.request, message="You have been logged in.")
 
+        # Return to the page that required log in, if any (and safe).
+        redirect_url = self.get_redirect_url()
+        if redirect_url:
+            return redirect_url
+
         # Redirect staff to page to add data.
         user = self.request.user
         if user.is_staff:
