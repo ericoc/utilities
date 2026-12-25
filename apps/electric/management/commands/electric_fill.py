@@ -73,7 +73,7 @@ class Command(BaseCommand):
 
                         # Update or create electric usage database object.
                         obj, created = ElectricUsage.objects.update_or_create(
-                            **usage,
+                            hour=usage["hour"],
                             defaults=usage
                         )
 

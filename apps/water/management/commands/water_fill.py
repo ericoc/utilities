@@ -39,7 +39,7 @@ class Command(BaseCommand):
 
                     # Update or create the water usage object in the database.
                     obj, created = WaterUsage.objects.update_or_create(
-                        **usage,
+                        day=usage["day"],
                         defaults=usage
                     )
 

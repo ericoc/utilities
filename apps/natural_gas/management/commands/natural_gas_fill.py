@@ -70,7 +70,7 @@ class Command(BaseCommand):
 
                     # Update or create the usage object in the database.
                     obj, created = NaturalGasUsage.objects.update_or_create(
-                        **usage,
+                        month=usage["month"],
                         defaults=usage
                     )
 

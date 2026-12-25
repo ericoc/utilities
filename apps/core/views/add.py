@@ -78,10 +78,11 @@ class AddView(LoginRequiredMixin, BaseView, FormView):
             message=format_html("<b>Found</b>: {}", found_msg)
         )
 
-        # Add each usage item to database.
+        # Add/update each database usage item.
+        date_field = model._meta.pk.name
         for usage_item in usage:
             obj, created = model.objects.update_or_create(
-                **usage_item,
+                **{date_field: usage_item[date_field]},
                 defaults=usage_item
             )
             if created:
