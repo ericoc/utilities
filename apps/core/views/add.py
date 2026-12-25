@@ -116,9 +116,15 @@ class AddView(LoginRequiredMixin, BaseView, FormView):
 
         # Uploaded usage is already saved, so only warn if this fails.
         level = messages.SUCCESS
-        result = "Sent"
+        output = StringIO()
         try:
-            call_command(f"{utility}_homeassistant", stdout=StringIO())
+            call_command(
+                f"{utility}_homeassistant",
+                no_color=True,
+                stdout=output
+            )
+            # Show the first line, such as "Sent: 7 days to utilities:water".
+            result = " ".join(output.getvalue().splitlines()[0].split())
         except Exception as exc:
             level = messages.WARNING
             result = f"Not sent! {exc}"
