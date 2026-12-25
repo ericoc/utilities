@@ -12,7 +12,7 @@ DEBUG = False
 
 ALLOWED_HOSTS = ("utilities.ericoc.com",)
 
-# Django REST Framework API
+# Django REST Framework API.
 REST_FRAMEWORK = {
     "COERCE_DECIMAL_TO_STRING": False,
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.LimitOffsetPagination",
@@ -23,7 +23,7 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 50,
 }
 
-# Application definition
+# Application definition.
 INSTALLED_APPS = (
     "django.contrib.admin",
     "django.contrib.auth",
@@ -43,6 +43,9 @@ LOGOUT_URL = "/logout/"
 LOGIN_REDIRECT_URL = "/add/"
 LOGOUT_REDIRECT_URL = "/"
 
+WEBSITE_TITLE = "Utilities Example"
+
+# Logging.
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
@@ -72,6 +75,7 @@ LOGGING = {
     },
 }
 
+# Middleware.
 MIDDLEWARE = (
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -85,6 +89,7 @@ MIDDLEWARE = (
 ROOT_URLCONF = "urls"
 SITE_ID = 1
 
+# Templates.
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -104,7 +109,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "wsgi.application"
 
-# Database
+# Database.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -113,6 +118,10 @@ DATABASES = {
     },
 }
 
+# Default primary key field type.
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+
+# Utility definitions.
 UTILITIES = {
     "electric": {
         "color": "#e4a11b",
@@ -146,7 +155,13 @@ UTILITIES = {
     },
 }
 
-# Password validation
+ELECTRIC_PREFIX = "peco_electric_usage_interval_data" # peco_electric_usage_interval_data_12345679876543210_1_YYYY-MM-DD_to_YYYY-MM-DD.csv
+NATURAL_GAS_PREFIX = "UsageData" # UsageDatsMMDDYYYY.xlsx
+WATER_FILENAME = "ChartData.csv" # ChartData.csv
+
+USAGE_FILE_SUFFIXES = ("csv", "xlsx")
+
+# Password validation.
 AUTH_PASSWORD_VALIDATORS = (
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -154,12 +169,12 @@ AUTH_PASSWORD_VALIDATORS = (
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 )
 
-# Internationalization
+# Internationalization.
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "America/New_York"
 USE_TZ = True
 
-# Media files
+# Media files.
 MEDIA_URL = "media/"
 MEDIA_ROOT = Path(BASE_DIR, MEDIA_URL)
 
@@ -167,17 +182,10 @@ MEDIA_ROOT = Path(BASE_DIR, MEDIA_URL)
 STATIC_URL = "static/"
 STATIC_ROOT = Path(BASE_DIR, STATIC_URL)
 
-# Default primary key field type
-DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
-
-ELECTRIC_PREFIX = "peco_electric_usage_interval_data" # peco_electric_usage_interval_data_12345679876543210_1_YYYY-MM-DD_to_YYYY-MM-DD.csv
-NATURAL_GAS_PREFIX = "UsageData" # UsageDatsMMDDYYYY.xlsx
-WATER_FILENAME = "ChartData.csv" # ChartData.csv
-
-USAGE_FILE_SUFFIXES = ("csv", "xlsx")
-
-TIME_FMT = '%A, %B %d, %Y @ %I:%M:%S %p %Z %z'
-WEBSITE_TITLE = "Utilities Example"
+# Home Assistant.
+HOMEASSISTANT_URL = "http://homeassistant.local:8123"
+HOMEASSISTANT_TOKEN = "SECRET123"
+HOMEASSISTANT_CA_FILE = None
 
 EMAIL_SUBJECT_PREFIX = f"[{WEBSITE_TITLE}] "
 SERVER_EMAIL = 'utilities@example.com'
