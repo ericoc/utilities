@@ -20,16 +20,9 @@ New data can be added (_by staff_) one of two ways:
 ### Uploads
 - The `/add/` view allows an authenticated staff user to upload a file of usage data.
 - Uploads are processed and any new data is inserted/updated to the appropriate model.
+- Usage of the uploaded utility data is also sent to Home Assistant, if `HOMEASSISTANT_URL` and `HOMEASSISTANT_TOKEN` are set in `settings.py`.
 
 ![Example Upload Screenshot](apps/core/static/add.png)
-
-### Management Commands
-There are also Django management commands to import each utility file:
-- `electric_fill`
-- `natural_gas_fill`
-- `water_fill`
-
-Examples of each of these management commands, including output, is below per utility.
 
 ## Electric
 ### Pennsylvania Electric Company ("PECO")
@@ -83,18 +76,6 @@ Total:      24
 Done.
 ```
 
-The `electric_weekend` Django management command compares electric usage on
-weekdays vs. weekends:
-```python
-$ python3 manage.py electric_weekend
-From:   Sat Jan 21 23:00:00 2023 (2023-01-21 23:00:00-05:00) [2 years, 2 months ago]
-To:     Mon Apr 14 23:00:00 2025 (2025-04-14 23:00:00-04:00) [4 days, 20 hours ago]
-Weekdays:       8,910.2900 total kWh / 13,944 total hours = average 0.6390 kWh over 1 year, 7 months.
-Weekends:       3,966.6500 total kWh / 5,590 total hours = average 0.7096 kWh over 7 months, 2 weeks.
-Total:  12,876.9400 kWh / 19,534 hours = average 0.6592 kWh over 2 years, 2 months.
-
-```
-
 ## Natural Gas
 ### Philadelphia Gas Works ("PGW")
 ##### https://www.pgworks.com/
@@ -132,17 +113,6 @@ May, 2021   10.00                   04/21/21        05/20/21
 Jun, 2021   5.0                     05/20/21        06/18/21
 ```
 
-The `natural_gas_fill` Django management command imports this file into the database:
-```python
-$ python3 manage.py natural_gas_fill
-1 spreadsheet(s) found.
-...
-Created:    March 2025 (2025-03-01) [33.0 CCF]
-Total:  1
-Done.
-```
-
-
 ## Water
 #### Philadelphia Water Department ("PWD")
 ##### https://water.phila.gov/
@@ -170,30 +140,6 @@ Access Code, Time Interval, Consumption, Units
 00145xxxx, 12/01/2024, 71.8130, Gallons
 00145xxxx, 12/02/2024, 25.4338, Gallons
 00145xxxx, 12/03/2024, 23.9377, Gallons
-```
-
-The `water_fill` Django management command imports this file into the database:
-```python
-$ python3 manage.py water_fill
-Created:    Wednesday, March 26, 2025 (2025-03-26) [18.7013 gallons]
-Created:    Thursday, March 27, 2025 (2025-03-27) [23.1896 gallons]
-Created:    Friday, March 28, 2025 (2025-03-28) [43.387 gallons]
-Created:    Saturday, March 29, 2025 (2025-03-29) [35.9065 gallons]
-Created:    Sunday, March 30, 2025 (2025-03-30) [35.1584 gallons]
-Created:    Monday, March 31, 2025 (2025-03-31) [56.1039 gallons]
-Total:  6
-Done.
-```
-
-The `water_weekend` Django management command compares water usage on
-weekdays vs. weekends:
-```python
-$ python3 manage.py water_weekend
-From:   Thursday, September 15, 2022 (2022-09-15)
-To:     Thursday, April 17, 2025 (2025-04-17)
-Weekdays:       22,605.3836 gallons / 674 week days = average 33.5391 gallons over 1 year, 10 months.
-Weekends:       14,608.7073 gallons / 267 weekend days = average 54.7143 gallons over 8 months, 3 weeks.
-Total:  37,214.0909 gallons / 941 days = average 39.5474 gallons over 2 years, 6 months.
 ```
 
 ## API
