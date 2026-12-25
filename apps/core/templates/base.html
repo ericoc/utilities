@@ -16,8 +16,8 @@
         <title>{% block title %}{{ WEBSITE_TITLE }}: {{ title }}{% endblock title %}</title>
         <script src="{% static 'jquery-4.0.0.min.js' %}"></script>
         <script src="{% static 'luxon.min.js' %}"></script>
-        <link href="{% static 'bootstrap-5.3.8-dist/css/bootstrap.min.css' %}" rel="stylesheet">
-        <script src="{% static 'bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js' %}"></script>
+        <link href="{% static 'bootstrap-5.3.9-dist/css/bootstrap.min.css' %}" rel="stylesheet">
+        <script src="{% static 'bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js' %}"></script>
     {% if title and title != 'Home' and title != 'Log in' and title != 'Add' %}
         <link href="{% static 'datatables/datatables.min.css' %}" rel="stylesheet">
         <script src="{% static 'datatables/datatables.min.js' %}"></script>
@@ -97,22 +97,20 @@
                 --bs-tooltip-font-size: 0.9rem;
                 --bs-tooltip-color: var(--bs-primary);
             }
-        {% if request.user.is_authenticated %}
+    {% if request.user.is_staff %}
             .add-tooltip {
                 color: var(--bs-success);
                 --bs-tooltip-bg: none;
                 --bs-tooltip-font-size: 0.9rem;
                 --bs-tooltip-color: var(--bs-success);
             }
-            {% if request.user.is_staff %}
            .admin-tooltip {
                 color: var(--bs-danger);
                 --bs-tooltip-bg: none;
                 --bs-tooltip-font-size: 0.9rem;
                 --bs-tooltip-color: var(--bs-danger);
            }
-            {% endif %}
-        {% endif %}
+    {% endif %}
         </style>
     </head>
     <body>
@@ -137,6 +135,7 @@
                         </a>
                     </h2>
     {% endfor %}
+    {% if request.user.is_staff %}
                     <h2 title="Datasette (opens in new window)" class="nav-group-start">
                         <a class="btn btn-lg nav-link icon-link icon-link-hover" href="/datasette/" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Datasette<br>(<i>opens in new window</i>)" data-bs-custom-class="color-datasette" data-bs-placement="bottom" target="_blank">
                             <svg class="bi color-datasette" aria-hidden="true">
@@ -145,7 +144,6 @@
                              <span class="visually-hidden" aria-hidden="true">Datasette</span>
                         </a>
                     </h2>
-    {% if request.user.is_staff %}
                     <h2 title="Add" class="nav-group-start">
                         <a class="btn btn-lg nav-link icon-link icon-link-hover{% if title and title == 'Add' %} border border-success" aria-current="page{% endif %}" href="{% url 'add' %}#add" data-bs-toggle="tooltip" data-bs-title="Add" data-bs-placement="bottom" data-bs-custom-class="add-tooltip">
                             <svg class="bi text-success" aria-hidden="true">
