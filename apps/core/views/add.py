@@ -1,6 +1,10 @@
+from io import StringIO
+
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.management import call_command
 from django.forms import ValidationError
 from django.utils.decorators import method_decorator
 from django.utils.html import format_html
@@ -98,4 +102,28 @@ class AddView(LoginRequiredMixin, BaseView, FormView):
             message=format_html("<b>Created</b>: {}", create_msg)
         )
 
+        self.send_to_homeassistant(utility)
+
         return super().form_valid(form)
+
+    def send_to_homeassistant(self, utility):
+        """Send usage to Home Assistant, if configured."""
+        url = getattr(settings, "HOMEASSISTANT_URL", None)
+        token = getattr(settings, "HOMEASSISTANT_TOKEN", None)
+        if not url or not token:
+            return
+
+        # Uploaded usage is already saved, so only warn if this fails.
+        level = messages.SUCCESS
+        result = "Sent"
+        try:
+            call_command(f"{utility}_homeassistant", stdout=StringIO())
+        except Exception as exc:
+            level = messages.WARNING
+            result = f"Not sent! {exc}"
+
+        messages.add_message(
+            request=self.request,
+            level=level,
+            message=format_html("<b>Home Assistant</b>: {}", result)
+        )
