@@ -61,21 +61,6 @@ Electric usage,2024-12-17,22:00,22:59,1.08
 Electric usage,2024-12-17,23:00,23:59,2.92
 ```
 
-The `electric_fill` Django management command imports this file into the database:
-```python
-$ python3 manage.py electric_fill
-1 CSV file(s) found.
-...
-Created:    Tuesday, December 17, 2024 @ 06 PM (2024-12-17 18:00:00-05:00) [0.46 kWh]
-Created:    Tuesday, December 17, 2024 @ 07 PM (2024-12-17 19:00:00-05:00) [0.44 kWh]
-Created:    Tuesday, December 17, 2024 @ 08 PM (2024-12-17 20:00:00-05:00) [0.41 kWh]
-Created:    Tuesday, December 17, 2024 @ 09 PM (2024-12-17 21:00:00-05:00) [0.51 kWh]
-Created:    Tuesday, December 17, 2024 @ 10 PM (2024-12-17 22:00:00-05:00) [1.08 kWh]
-Created:    Tuesday, December 17, 2024 @ 11 PM (2024-12-17 23:00:00-05:00) [2.92 kWh]
-Total:      24
-Done.
-```
-
 ## Natural Gas
 ### Philadelphia Gas Works ("PGW")
 ##### https://www.pgworks.com/
