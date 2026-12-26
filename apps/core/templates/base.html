@@ -135,7 +135,6 @@
                         </a>
                     </h2>
     {% endfor %}
-    {% if request.user.is_staff %}
                     <h2 title="Datasette (opens in new window)" class="nav-group-start">
                         <a class="btn btn-lg nav-link icon-link icon-link-hover" href="/datasette/" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Datasette<br>(<i>opens in new window</i>)" data-bs-custom-class="color-datasette" data-bs-placement="bottom" target="_blank">
                             <svg class="bi color-datasette" aria-hidden="true">
@@ -144,6 +143,7 @@
                              <span class="visually-hidden" aria-hidden="true">Datasette</span>
                         </a>
                     </h2>
+    {% if request.user.is_staff %}
                     <h2 title="Add" class="nav-group-start">
                         <a class="btn btn-lg nav-link icon-link icon-link-hover{% if title and title == 'Add' %} border border-success" aria-current="page{% endif %}" href="{% url 'add' %}#add" data-bs-toggle="tooltip" data-bs-title="Add" data-bs-placement="bottom" data-bs-custom-class="add-tooltip">
                             <svg class="bi text-success" aria-hidden="true">

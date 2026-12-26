@@ -1,9 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.views import LoginView, LogoutView
-from django.http import HttpResponse
 from django.urls import reverse
-from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_safe
 from django.views.generic.edit import FormView
 
 from .base import BaseView
@@ -41,11 +38,3 @@ class UtilitiesLogoutView(LogoutView):
         # Add message upon successful log out.
         messages.success(self.request, message="You have been logged out.")
         return super().get_success_url()
-
-@never_cache
-@require_safe
-def datasette_auth(request):
-    """Whether user may access Datasette."""
-    if request.user.is_authenticated:
-        return HttpResponse(status=204)
-    return HttpResponse(status=401)
