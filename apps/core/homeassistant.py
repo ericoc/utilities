@@ -5,6 +5,7 @@ from ssl import VERIFY_X509_STRICT, create_default_context
 
 from certifi import where
 from django.conf import settings
+from django.contrib.humanize.templatetags.humanize import intcomma
 from django.core.management.base import BaseCommand, CommandError
 from django.utils.timezone import make_aware
 from websockets.sync.client import connect
@@ -154,7 +155,8 @@ class HomeAssistantCommand(BaseCommand):
             raise CommandError(f"Home Assistant error: {exc!r}") from exc
 
         self.stdout.write(self.style.SUCCESS(
-            f"Sent:\t{len(statistics)} {self.model._meta.verbose_name_plural}"
+            f"Sent:\t{intcomma(len(statistics))}"
+            f" {self.model._meta.verbose_name_plural}"
             f" to {statistic_id}"
         ))
         self.stdout.write(self.style.SUCCESS("Done."))
